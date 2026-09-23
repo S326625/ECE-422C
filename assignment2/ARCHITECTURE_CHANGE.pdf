@@ -1,0 +1,166 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2289 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+13 TL
+(ARCHITECTURE CHANGE REPORT) Tj
+T*
+() Tj
+T*
+(1. Phase I classes/interfaces reused unchanged) Tj
+T*
+() Tj
+T*
+(GuessRecord was reused unchanged as the common history value object. GameConfiguration) Tj
+T*
+(remains unchanged and continues to configure Mastermind.) Tj
+T*
+() Tj
+T*
+(2. Phase I classes/interfaces modified) Tj
+T*
+() Tj
+T*
+(MastermindGame now implements Game and exposes shared lifecycle methods while retaining its) Tj
+T*
+(original Mastermind rules. GameController now accepts Game instead of MastermindGame so the) Tj
+T*
+(console runner is shared. Driver now selects Mastermind or Wordle and supports deterministic) Tj
+T*
+(Wordle test secrets.) Tj
+T*
+() Tj
+T*
+(3. New Wordle-specific types) Tj
+T*
+() Tj
+T*
+(WordleGame implements Wordle validation, external word-list loading, repeated-letter) Tj
+T*
+(scoring, six-attempt rules, history, and win/loss behavior. wordlist.txt is external data.) Tj
+T*
+(WordleTest contains Wordle tests.) Tj
+T*
+() Tj
+T*
+(4. Phase I abstractions too Mastermind-specific) Tj
+T*
+() Tj
+T*
+(GameConfiguration is centered on peg length and legal colors, so it remains) Tj
+T*
+(Mastermind-specific. The original GameController was also too specific because it required) Tj
+T*
+(MastermindGame; that coupling was removed.) Tj
+T*
+() Tj
+T*
+(5. Refactoring that improved reuse) Tj
+T*
+() Tj
+T*
+(The Game interface extracts lifecycle operations shared by both games. GameController) Tj
+T*
+(depends only on that interface, while each game owns its own validation, scoring, and secret) Tj
+T*
+(representation.) Tj
+T*
+() Tj
+T*
+(6. Added complexity) Tj
+T*
+() Tj
+T*
+(The interface adds a small amount of indirection. getSecretForLoss is neutral because) Tj
+T*
+(Mastermind has a code and Wordle has a word. This complexity is worthwhile because the) Tj
+T*
+(complete console framework is shared without mixing game-specific scoring rules.) Tj
+T*
+() Tj
+T*
+(7. What would change if Wordle were known in Phase I?) Tj
+T*
+() Tj
+T*
+(I would define the game lifecycle interface and reusable history abstraction from the) Tj
+T*
+(beginning, keep game-specific configuration out of the controller, and introduce an explicit) Tj
+T*
+(external data-loader boundary.) Tj
+T*
+() Tj
+T*
+(8. Before-and-after diagrams) Tj
+T*
+() Tj
+T*
+(Before:) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 408 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+13 TL
+(Driver -> GameController -> MastermindGame -> GameConfiguration) Tj
+T*
+(                         -> GuessRecord) Tj
+T*
+() Tj
+T*
+(After:) Tj
+T*
+() Tj
+T*
+(                         -> MastermindGame -> GameConfiguration) Tj
+T*
+(Driver -> GameController -> Game) Tj
+T*
+(                         -> WordleGame -> wordlist.txt) Tj
+T*
+(                         -> GuessRecord) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000002594 00000 n 
+0000002720 00000 n 
+0000003179 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3249
+%%EOF

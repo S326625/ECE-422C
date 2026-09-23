@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class MastermindGame{
+public class MastermindGame implements Game {
     private final GameConfiguration config;
     private final String secretCode;
     private final List<GuessRecord> history;
@@ -93,5 +93,6 @@ public class MastermindGame{
     public boolean isWon() { return isWon; }
     public boolean isOver() { return isOver; }
     public String getSecretCode() { return secretCode; }
+    public String getGameName() { return "Mastermind"; }
+    public String getSecretForLoss() { return secretCode; }
 }
-

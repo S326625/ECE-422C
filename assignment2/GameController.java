@@ -3,16 +3,16 @@ package assignment2;
 import java.util.Scanner;
 
 public class GameController {
-    private final MastermindGame game;
+    private final Game game;
     private final Scanner scanner;
 
-    public GameController(MastermindGame game, Scanner scanner) {
+    public GameController(Game game, Scanner scanner) {
         this.game = game;
         this.scanner = scanner;
     }
 
     public void run() {
-        System.out.println("Welcome to Mastermind!");
+        System.out.println("Welcome to " + game.getGameName() + "!");
         System.out.println("You have " + game.getRemainingGuesses() + " guesses to find the secret code.");
 
         while (!game.isOver()) {
@@ -38,7 +38,7 @@ public class GameController {
         if (game.isWon()) {
             System.out.println("You win!");
         } else {
-            System.out.println("You lose! The secret code was: " + game.getSecretCode());
+            System.out.println("You lose! The secret was: " + game.getSecretForLoss());
         }
     }
 

@@ -1,0 +1,109 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1798 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+13 TL
+(UPDATED TESTS REPORT) Tj
+T*
+() Tj
+T*
+(Implementation tests) Tj
+T*
+() Tj
+T*
+(1. WordleTest verifies deterministic secret selection, valid and invalid guesses,) Tj
+T*
+(six-attempt initialization, history recording, and feedback output using C/P/A.) Tj
+T*
+(2. WordleTest includes repeated-letter cases. It verifies that extra guessed copies become) Tj
+T*
+(ABSENT when the secret has no unused matching occurrence, and that CORRECT matches are) Tj
+T*
+(assigned before PRESENT matches.) Tj
+T*
+(3. MastermindRegressionTest verifies the original Mastermind validation behavior and a) Tj
+T*
+(winning guess after the shared controller refactoring.) Tj
+T*
+() Tj
+T*
+(Commands used) Tj
+T*
+() Tj
+T*
+(From the submission directory:) Tj
+T*
+() Tj
+T*
+(mkdir build) Tj
+T*
+(javac -d build assignment2\\*.java) Tj
+T*
+(java -cp "build;assignment2" assignment2.WordleTest) Tj
+T*
+(java -cp "build;assignment2" assignment2.MastermindRegressionTest) Tj
+T*
+() Tj
+T*
+(Expected output:) Tj
+T*
+() Tj
+T*
+(Wordle tests passed.) Tj
+T*
+(Mastermind regression tests passed.) Tj
+T*
+() Tj
+T*
+(Manual acceptance tests) Tj
+T*
+() Tj
+T*
+(1. Run `java -cp "build;assignment2" assignment2.Driver wordle test APPLE`.) Tj
+T*
+(2. Enter APPLE. The output should contain `APPLE -> CCCCC`, followed by `You win!`.) Tj
+T*
+(3. Run Wordle again and enter HISTORY before a guess. It should report no guesses; after a) Tj
+T*
+(valid guess it should display that guess and its feedback.) Tj
+T*
+(4. Enter a five-letter word not in wordlist.txt. It should say `Invalid guess` and retain) Tj
+T*
+(the same number of guesses.) Tj
+T*
+(5. Run `java -cp "build;assignment2" assignment2.Driver mastermind` and verify that) Tj
+T*
+(Mastermind still accepts legal colors, displays B/W feedback, and ends with win/loss output.) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000002097 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2167
+%%EOF

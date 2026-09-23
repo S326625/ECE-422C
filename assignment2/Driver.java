@@ -4,8 +4,10 @@ import java.util.Scanner;
 
 public class Driver {
     public static void main(String[] args) {
-        if(args.length < 1 || !args[0].equalsIgnoreCase("mastermind")) {
-            System.out.println("Usage: java assignment2.Driver mastermind[test]");
+        if (args.length < 1
+                || (!args[0].equalsIgnoreCase("mastermind")
+                && !args[0].equalsIgnoreCase("wordle"))) {
+            System.out.println("Usage: java assignment2.Driver mastermind|wordle [test] [secret]");
             return;
         }
 
@@ -13,10 +15,14 @@ public class Driver {
         Scanner scanner = new Scanner(System.in);
         boolean playAgain = true;
 
-        GameConfiguration config = new GameConfiguration();
-
         while (playAgain) {
-            MastermindGame game = new MastermindGame(config, testMode);
+            Game game;
+            if (args[0].equalsIgnoreCase("mastermind")) {
+                game = new MastermindGame(new GameConfiguration(), testMode);
+            } else {
+                String testSecret = args.length > 2 ? args[2] : null;
+                game = new WordleGame(WordleGame.loadDefaultWords(), testMode, testSecret);
+            }
             GameController controller = new GameController(game, scanner);
             controller.run();
 
